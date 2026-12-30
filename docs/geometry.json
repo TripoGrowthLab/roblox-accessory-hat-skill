@@ -1,0 +1,16 @@
+{
+  "triangles": 4954,
+  "xyz": [
+    2.9000000953674316,
+    2.133758544921875,
+    2.760699510574341
+  ],
+  "bounds_center": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fitted_height_studs": 2.133758474752542,
+  "lowest_point_above_chin_studs": 0.23184694908908487,
+  "assumptions": "Head is 2x1x1, slot at the top, hat is centered, seat 0.36."
+}

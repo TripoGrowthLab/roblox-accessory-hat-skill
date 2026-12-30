@@ -1,0 +1,16 @@
+{
+  "negativeControl": {
+    "aligned": true,
+    "lowestPointAboveChin": -0.32734084129333496,
+    "offset": 0.000011631919733190443,
+    "ok": false,
+    "sideMargin": 1.0500009059906006
+  },
+  "sample": {
+    "aligned": true,
+    "lowestPointAboveChin": 0.23184418678283691,
+    "offset": 2.5788913262658753e-6,
+    "ok": true,
+    "sideMargin": 0.4499950408935547
+  }
+}
