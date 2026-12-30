@@ -10,7 +10,7 @@ Write a 60-word generation prompt for a single rigid explorer hat, no character.
 
 ## Generate or reuse
 
-Try the [included GLB](../examples/TrailHat.glb) first. For a new mesh, use the [setup request](../README.md) in a compatible agent. With confirmed access and credit approval, use `tripo_generate_model`, poll for success and export a textured GLB. The [original prompt and settings](run.json) are available. Center the bounds at the object origin. Apply rotation and scale. The file uses +Y up and the badge faces −Z.
+Try the [included GLB](../examples/TrailHat.glb) first. For a new mesh, use the [setup request](../README.md) in a compatible agent. With confirmed access and credit approval, use `tripo_text_to_model`, poll for success and export a textured GLB. The [original prompt and settings](run.json) are available. Center the bounds at the object origin. Apply rotation and scale. The file uses +Y up and the badge faces −Z.
 
 ## Run a reversible preview
 
