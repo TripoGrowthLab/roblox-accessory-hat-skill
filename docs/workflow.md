@@ -24,10 +24,14 @@ Try the [included GLB](../examples/TrailHat.glb) first. For a new mesh, use the 
 
 The brim spans 1.45 head widths by default. `seat` is measured up from the bottom of the mesh as a fraction of its height. Increasing it lowers the hat. If the hat obscures the eyes, try `{seat = 0.28}` as the third argument of `Fit.build`. If the badge faces the back, try `{yaw = 180}`. Use a front and side view. A passing bounding box does not exclude intersections with hair or ears.
 
-To test in Play mode, first remove the preview. Build a **fresh** item on a test server and use `humanoid:AddAccessory(item)` once on the intended avatar. Inspect the weld and confirm that `Fit.measure(item, head)` remains aligned. Do not keep the preview weld on the finished accessory. No fitting or publication to the avatar marketplace is automated.
+To test in Play mode, first remove the preview. Build a **fresh** item on a test server and use `humanoid:AddAccessory(item)` once on the intended avatar. Inspect the active rigid constraint or weld and confirm that `Fit.measure(item, head)` remains aligned. Do not keep the preview weld on the finished accessory. No fitting or publication to the avatar marketplace is automated.
 
 [Roblox Accessory reference](https://create.roblox.com/docs/reference/engine/classes/Accessory) · [Studio CLI](https://create.roblox.com/docs/studio/cli)
 
+
+### Local R15 check
+
+For a server-side example, run [the R15 test](results.md#check-a-running-r15-rig). It starts with an empty baseplate and a new R15 humanoid. The preview is removed before equipping the hat. Check the two `HatAttachment` slots for a `RigidConstraint` or weld. A search limited to `AccessoryWeld` can miss a working hat. The server moves only the root so an unattached child cannot pass just by being inside the model.
 
 ## Using the task skill
 
