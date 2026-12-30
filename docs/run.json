@@ -1,0 +1,17 @@
+{
+  "generation_prompt": "An isolated wearable junior explorer hat, mustard safari fabric dome, broad turned down oval brim and dark navy stripe, orange and brass round compass badge, subtle leather stitching, stylized chunky game accessory. Hollow hat only, completely empty opening below for a head, no mannequin, no head, no display support, no letters.",
+  "tasks": [
+    {
+      "task_type": "text_to_model",
+      "model_version": "v3.5-20261108",
+      "status": "success",
+      "create_time": "2026-12-30T19:11:39.821Z",
+      "finish_time": "2026-12-30T19:13:32.124Z",
+      "family": "hd",
+      "texture": true,
+      "texture_quality": "standard",
+      "pbr": true,
+      "face_limit": 5000
+    }
+  ]
+}
