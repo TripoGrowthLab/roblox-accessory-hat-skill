@@ -16,7 +16,7 @@ lune run tests/run.luau
 
 The test constructs a MeshPart with the dimensions measured from the included GLB. It checks a rotated limb, yaw adjustments, attachment error below 0.001 studs, script removal, preservation of the source and its surface material, cleanup, a missing slot and a deliberately displaced handle. Lune also serializes and reloads the result, then compares the packaged ModuleScript with the readable source. Use `--write` only to regenerate Fit.rbxmx and the report.
 
-The same cases passed in Roblox Studio 0.751.0.7511608 using the official RunScript CLI with a blank baseplate. [The native test](../tests/native.luau) reads all position and index data from the example via the wrapper, reconstructs 4,954 triangles as an EditableMesh, creates the MeshPart and verifies fit, weld and cleanup. The native geometry check excludes textures and uses a test limb. It makes no external asset upload.
+The same cases passed in Roblox Studio 0.751.0.7511608 using the official RunScript CLI with a blank baseplate. [The native test](../tests/native.luau) reads all position and index data from the example via the wrapper, reconstructs 4,954 triangles as an EditableMesh, creates the MeshPart and verifies fit, weld and cleanup. This first test excludes textures and uses a test limb. It makes no external asset upload.
 
 ```text
 PASS_RESULT 0.751.0.7511608 TrailHat 4954 true 4.76837158203125e-07 false
@@ -28,7 +28,24 @@ The last three values show fit success, joint error in studs, and the rejected b
 python3 tests/studio.py "/Applications/RobloxStudio.app/Contents/MacOS/RobloxStudio"
 ```
 
-The export came from Tripo Studio MCP in Codex. The ChatGPT prompt is a suggested workflow. The images are Blender renders of the real mesh on simple stand-ins. These tests do not certify the Studio importer, live avatar motion, equip behavior or marketplace eligibility. No user project was published.
+## Check a running R15 rig
+
+We equipped the hat with [Humanoid:AddAccessory](https://create.roblox.com/docs/reference/engine/classes/Humanoid#AddAccessory) on a temporary Studio server. Studio 0.751.0.7511608 created an `AccessoryRigidConstraint` (RigidConstraint) at `HatAttachment`. A weld-only check initially missed this connection. The active joint was a rigid constraint between the two attachments.
+
+```sh
+python3 tests/studio.py "/Applications/RobloxStudio.app/Contents/MacOS/RobloxStudio" --r15
+```
+
+Use a trusted checkout. Adjust the executable path for your system. This optional check creates a server script in a blank place and runs it with [StudioTestService](https://create.roblox.com/docs/reference/engine/classes/StudioTestService). It needs local Studio access to Run mode, R15 rig creation and editable meshes. It does not open or publish your project.
+
+[Measured output](r15.json) · [Server assertions](../tests/r15.luau) · [Mesh reconstruction](../tests/mesh.luau)
+
+- Move the loose handle 0.25 studs. The fit check must reject it.
+- Clear the preview, equip on a fresh R15 rig and require a direct connection to the intended limb.
+- Change the root position and yaw three times. The limb must follow and the attachment error must stay below 0.001 studs. The largest measured error after a move was 9.54e-07 studs.
+- Destroy the test rig and check that the original source mesh is still anchored in the scene.
+
+The export came from Tripo Studio MCP in Codex. The ChatGPT prompt is a suggested workflow. The images are Blender renders of the real mesh on simple stand-ins. The R15 test uses a generated humanoid. It excludes the interactive importer, body-specific clipping, player inventory, networked animation and marketplace approval. No user project was published.
 
 ## Measure the actual GLB
 
