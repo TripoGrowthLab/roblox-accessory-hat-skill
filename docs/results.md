@@ -1,5 +1,17 @@
 # What was checked
 
+**English** · [简体中文](results.zh.md)
+
+**A centered hat can still cover the face.** Check the connection and the fit separately. Our oversized control aligned with the correct attachment, yet the lowest point ended up 0.327 studs below the chin.
+
+| Symptom | First check |
+| --- | --- |
+| Hat stays behind when the character moves | Check the active connection between the handle and the head. The [R15 run](r15.json) used a rigid constraint. A search for a weld alone missed it. |
+| Hat follows but clips the face | Compare brim width and seat with the [fit measurements](report.json), then inspect the avatar in profile. |
+| Test passes, hair still intersects | Use the target head and hairstyle in a disposable scene. The fixture checks bounds and placement only. |
+
+## Fit measurements
+
 The centered picture shows a naive attachment at the geometric center. The fitted view uses a 2 × 1 × 1 stud head, a 2.9 stud brim, a seat of 0.36 and a fore offset of 0.045. The lowest mesh point is about 0.232 studs above the bottom of the head. The 0.45 stud side margin measures bounding-box overhang. It is not the clearance inside the crown.
 
 The separate numeric negative control widens the hat to 4.1 studs and changes the seat to 0.44. The attachment still aligns but the lowest point is 0.327 studs below the chin. The check rejects it.

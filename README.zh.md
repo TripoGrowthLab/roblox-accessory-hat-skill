@@ -40,7 +40,7 @@ require(game.ServerStorage.Fit).clear(workspace.FitPreview)
 
 配图是 Blender 替身渲染。Luau 使用旋转过的测试部件。预览不发布角色，也不修改线上体验。
 
-[实测结果](docs/results.md) · [操作步骤与排错](docs/workflow.md) · [智能体操作指引](SKILL.md)
+[实测结果与排错](docs/results.zh.md) · [操作步骤与排错](docs/workflow.md) · [智能体操作指引](SKILL.md)
 
 ## 换成自己的模型
 
